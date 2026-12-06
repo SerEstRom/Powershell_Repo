@@ -741,12 +741,12 @@ while (-not $completed) {
         $offset = [TimeSpan]::Zero
 
         for ($c = 0; $c -lt $chunks.Count; $c++) {
-            Write-Host "  Chunk $($c + 1) of $($chunks.Count)" -ForegroundColor DarkGray
             $part = Join-Path $tmpDir ("part{0:0000}.wav" -f $c)
             if ($chunkItems[$c].Chapter) {
                 $chapters.Add([PSCustomObject]@{ Title = $chunkItems[$c].Chapter; Start = $offset })
-                Write-Host "    Chapter: $($chunkItems[$c].Chapter)" -ForegroundColor DarkGray
+                Write-Host "    Chapters: $($chunkItems[$c].Chapter)" -ForegroundColor DarkGray
             }
+            Write-Host "  Chunk $($c + 1) of $($chunks.Count)" -ForegroundColor DarkGray
             $before = 0
             if ($capture) { $before = $capture.Words.Count }
 
